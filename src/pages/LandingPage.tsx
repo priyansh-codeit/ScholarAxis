@@ -77,15 +77,15 @@ const HERO_SHEETS = [
 
 const Hero: React.FC = () => {
   const scene = useRef<HTMLDivElement>(null)
-  return <section className="relative overflow-hidden bg-[#f5f3ee] px-6 pb-20 pt-32 lg:pt-40">
-    <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2">
-      <div className="relative z-10">
+  return <section className="relative isolate min-h-[100svh] overflow-hidden bg-[#e8dfd0] px-6 pb-20 pt-32 lg:pt-40">
+    <div className="mx-auto flex min-h-[65svh] max-w-7xl items-end lg:items-center">
+      <div className="relative z-20 max-w-xl rounded-2xl bg-[#f5f3ee]/85 p-6 backdrop-blur-sm lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
         <p className="eyebrow text-academic">ScholarAxis · Academic intelligence</p>
         <h1 className="mt-6 text-[clamp(3rem,6vw,6rem)] leading-none">Every question<br/><em className="text-navy">tells a story.</em></h1>
         <p className="mt-7 max-w-lg text-lg leading-relaxed text-graphite-600">Transform examination papers into structured, searchable academic knowledge.</p>
         <div className="mt-8 flex flex-wrap gap-3"><Link to="/semesters" className="btn-primary">Explore ScholarAxis <ArrowRight className="h-4 w-4"/></Link><Link to="/upload" className="btn-ghost">Analyze your papers</Link></div>
       </div>
-      <div className="axis-stage relative" aria-hidden="true" onPointerMove={e=>{if(prefersReduced())return;const r=e.currentTarget.getBoundingClientRect();scene.current?.style.setProperty('--rx', (54+(e.clientY-r.top-r.height/2)/r.height*12)+'deg');scene.current?.style.setProperty('--rz',(-32+(e.clientX-r.left-r.width/2)/r.width*14)+'deg')}} onPointerLeave={()=>{scene.current?.style.removeProperty('--rx');scene.current?.style.removeProperty('--rz')}}>
+      <div className="axis-stage axis-fullstage" aria-hidden="true" onPointerMove={e=>{if(prefersReduced())return;const r=e.currentTarget.getBoundingClientRect();scene.current?.style.setProperty('--rx', (54+(e.clientY-r.top-r.height/2)/r.height*12)+'deg');scene.current?.style.setProperty('--rz',(-32+(e.clientX-r.left-r.width/2)/r.width*14)+'deg')}} onPointerLeave={()=>{scene.current?.style.removeProperty('--rx');scene.current?.style.removeProperty('--rz')}}>
         <BookScene />
         <div className="axis-scene" ref={scene}>
           <div className="axis-cover"/><div className="axis-book">{[0,1].map(side=><div key={side} className={'axis-leaf axis-leaf-'+side}><svg viewBox="0 0 180 230" width="100%" height="100%">{Array.from({length:15},(_,i)=><path key={i} d={'M18 '+(20+i*12)+'h'+(i%3===0?110:144)} stroke="#aaa394" strokeWidth=".8"/>)}<rect x="35" y="65" width="100" height="68" fill="#eee9df" stroke="#a9a294"/><path d="M45 120L65 90L85 105L120 78" fill="none" stroke="#9b8877"/></svg></div>)}</div>
