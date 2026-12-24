@@ -8,7 +8,7 @@ export function BookScene(){
  let renderer:any
  try{renderer=new T.WebGLRenderer({alpha:true,antialias:true})}catch{return}
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(38,1,.1,100)
- camera.position.set(6,5.4,8);camera.lookAt(0,1.25,0)
+ camera.position.set(5.2,4.8,7);camera.lookAt(0,1.45,0)
  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.shadowMap.enabled=true
  el.appendChild(renderer.domElement);el.parentElement?.classList.add('axis-webgl')
  scene.add(new T.HemisphereLight(0xfff7e8,0x887766,2))
@@ -34,7 +34,7 @@ export function BookScene(){
  const layers:any[]=[]
  for(let i=0;i<6;i++){const m=new T.Mesh(new T.PlaneGeometry(3.8,2.45),new T.MeshStandardMaterial({map:circuit,emissiveMap:circuit,emissive:0xffae80,emissiveIntensity:.12,side:T.DoubleSide,transparent:true,opacity:.94,roughness:.7}));m.rotation.x=-Math.PI/2;m.position.y=.65+i*.42;m.castShadow=true;m.receiveShadow=true;group.add(m);layers.push(m)}
  const floor=new T.Mesh(new T.PlaneGeometry(100,100),new T.ShadowMaterial({opacity:.16}));floor.rotation.x=-Math.PI/2;floor.position.y=-.09;floor.receiveShadow=true;scene.add(floor)
- const resize=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w>900?34:48;camera.setViewOffset(w,h,w>900?-w*.20:0,0,w,h);camera.updateProjectionMatrix()};const ro=new ResizeObserver(resize);ro.observe(el);resize()
+ const resize=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w>900?24:42;camera.setViewOffset(w,h,w>900?-w*.12:0,0,w,h);camera.updateProjectionMatrix()};const ro=new ResizeObserver(resize);ro.observe(el);resize()
  let x=0,y=0,frame=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  const move=(e:PointerEvent)=>{const r=el.getBoundingClientRect();x=(e.clientX-r.left)/r.width-.5;y=(e.clientY-r.top)/r.height-.5};el.addEventListener('pointermove',move)
  const tick=(ms:number)=>{if(!reduced){group.rotation.y+=(x*.35-group.rotation.y)*.06;group.rotation.z+=(y*.12-group.rotation.z)*.06;layers.forEach((m,i)=>m.position.y=.65+i*.42+Math.sin(ms*.0015+i*.5)*.055)}renderer.render(scene,camera);frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick)

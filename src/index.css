@@ -133,3 +133,5 @@
 .axis-fullstage{position:absolute;inset:0;width:100%;height:100%;z-index:0;background:radial-gradient(ellipse at 68% 45%,#faf6ed 0%,#e8dfd0 48%,#bba990 100%)}
 .axis-fullstage .axis-scene{margin-left:30%;width:min(48vw,650px)}
 @media(max-width:1023px){.axis-fullstage{bottom:24%;height:76%}.axis-fullstage .axis-scene{margin-left:0;width:min(65vw,420px)}}
+
+.axis-fullstage{height:100%;min-height:100svh}.axis-fullstage .axis-scene{width:min(76vw,1000px);margin-left:12%}@media(max-width:1023px){.axis-fullstage{bottom:0;height:100%}.axis-fullstage .axis-scene{width:80vw;margin-left:0}}

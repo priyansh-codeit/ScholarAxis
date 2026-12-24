@@ -78,10 +78,10 @@ const HERO_SHEETS = [
 const Hero: React.FC = () => {
   const scene = useRef<HTMLDivElement>(null)
   return <section className="relative isolate min-h-[100svh] overflow-hidden bg-[#e8dfd0] px-6 pb-20 pt-32 lg:pt-40">
-    <div className="mx-auto flex min-h-[65svh] max-w-7xl items-end lg:items-center">
-      <div className="relative z-20 max-w-xl rounded-2xl bg-[#f5f3ee]/85 p-6 backdrop-blur-sm lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+    <div className="mx-auto flex min-h-[calc(100svh-12rem)] max-w-7xl items-end">
+      <div className="relative z-20 max-w-md rounded-2xl bg-[#f5f3ee]/85 p-6 backdrop-blur-sm">
         <p className="eyebrow text-academic">ScholarAxis · Academic intelligence</p>
-        <h1 className="mt-6 text-[clamp(3rem,6vw,6rem)] leading-none">Every question<br/><em className="text-navy">tells a story.</em></h1>
+        <h1 className="mt-6 text-[clamp(2.5rem,4vw,4.5rem)] leading-none">Every question<br/><em className="text-navy">tells a story.</em></h1>
         <p className="mt-7 max-w-lg text-lg leading-relaxed text-graphite-600">Transform examination papers into structured, searchable academic knowledge.</p>
         <div className="mt-8 flex flex-wrap gap-3"><Link to="/semesters" className="btn-primary">Explore ScholarAxis <ArrowRight className="h-4 w-4"/></Link><Link to="/upload" className="btn-ghost">Analyze your papers</Link></div>
       </div>
