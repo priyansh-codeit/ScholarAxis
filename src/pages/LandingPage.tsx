@@ -75,26 +75,17 @@ const HERO_SHEETS = [
   { left: '62%', top: '3%', w: 108, r: -12, depth: 'far', lines: 4, label: 'Notes' },
 ]
 
-const Hero: React.FC = () => {
-  const scene = useRef<HTMLDivElement>(null)
-  return <section className="relative isolate min-h-[100svh] overflow-hidden bg-[#e8dfd0] px-6 pb-20 pt-32 lg:pt-40">
-    <div className="mx-auto flex min-h-[calc(100svh-12rem)] max-w-7xl items-end">
-      <div className="relative z-20 max-w-md rounded-2xl bg-[#f5f3ee]/85 p-6 backdrop-blur-sm">
-        <p className="eyebrow text-academic">ScholarAxis · Academic intelligence</p>
-        <h1 className="mt-6 text-[clamp(2.5rem,4vw,4.5rem)] leading-none">Every question<br/><em className="text-navy">tells a story.</em></h1>
-        <p className="mt-7 max-w-lg text-lg leading-relaxed text-graphite-600">Transform examination papers into structured, searchable academic knowledge.</p>
-        <div className="mt-8 flex flex-wrap gap-3"><Link to="/semesters" className="btn-primary">Explore ScholarAxis <ArrowRight className="h-4 w-4"/></Link><Link to="/upload" className="btn-ghost">Analyze your papers</Link></div>
-      </div>
-      <div className="axis-stage axis-fullstage" aria-hidden="true" onPointerMove={e=>{if(prefersReduced())return;const r=e.currentTarget.getBoundingClientRect();scene.current?.style.setProperty('--rx', (54+(e.clientY-r.top-r.height/2)/r.height*12)+'deg');scene.current?.style.setProperty('--rz',(-32+(e.clientX-r.left-r.width/2)/r.width*14)+'deg')}} onPointerLeave={()=>{scene.current?.style.removeProperty('--rx');scene.current?.style.removeProperty('--rz')}}>
-        <BookScene />
-        <div className="axis-scene" ref={scene}>
-          <div className="axis-cover"/><div className="axis-book">{[0,1].map(side=><div key={side} className={'axis-leaf axis-leaf-'+side}><svg viewBox="0 0 180 230" width="100%" height="100%">{Array.from({length:15},(_,i)=><path key={i} d={'M18 '+(20+i*12)+'h'+(i%3===0?110:144)} stroke="#aaa394" strokeWidth=".8"/>)}<rect x="35" y="65" width="100" height="68" fill="#eee9df" stroke="#a9a294"/><path d="M45 120L65 90L85 105L120 78" fill="none" stroke="#9b8877"/></svg></div>)}</div>
-          {Array.from({length:6},(_,i)=><div key={i} className="axis-sheet" style={{'--level':i+1} as React.CSSProperties}><svg viewBox="0 0 360 230" width="100%" height="100%"><g stroke="#9d968a" opacity=".5" fill="none">{[0,1,2,3].map(n=><rect key={n} x={25+n*78} y={35+(n%2)*70} width="65" height="55"/>)}{Array.from({length:9},(_,n)=><path key={n} d={'M25 '+(150+n*5)+'h310'}/>)}</g><g stroke="#ffd4ad" strokeWidth="2" fill="none" className="axis-circuit">{[0,1,2,3].map(n=><path key={n} d={'M'+(35+n*12)+' 30V'+(65+n*12)+'H'+(170+n*12)+'V'+(125+n*12)+'H325'}/>)}</g><g fill="#fff1d7">{[0,1,2,3].map(n=><circle key={n} cx={35+n*12} cy="30" r="3"/>)}</g></svg></div>)}
-        </div>
-      </div>
-    </div>
-  </section>
-}
+const Hero: React.FC = () => (
+ <section className="relative isolate min-h-[100svh] overflow-hidden bg-[#f5f3ee] px-6 pt-32 pb-20">
+ <div className="axis-stage axis-fullstage"><BookScene/><div className="axis-scene text-center text-6xl text-navy" aria-hidden="true">◎</div></div>
+ <div className="relative z-20 mx-auto flex min-h-[65svh] max-w-7xl items-end lg:items-center pointer-events-none">
+ <div className="max-w-md pointer-events-auto rounded-xl bg-[#f5f3ee]/90 p-5 lg:bg-transparent">
+ <p className="eyebrow text-academic">ScholarAxis · The Academic Atlas</p>
+ <h1 className="mt-6 text-[clamp(3rem,5vw,5.5rem)] leading-none">Navigate the world of <em className="text-navy">knowledge.</em></h1>
+ <p className="mt-6 text-lg text-graphite-600">Explore eight semesters of academic intelligence, from examination papers to connected topics and study priorities.</p>
+ <div className="mt-8 flex flex-wrap gap-3"><Link to="/semesters" className="btn-primary">Explore semesters <ArrowRight className="h-4 w-4"/></Link><Link to="/upload" className="btn-ghost">Analyze papers</Link></div>
+ </div></div></section>
+)
 
 // ── Scene 2 — Eight semesters ────────────────────────────────────────────────
 
