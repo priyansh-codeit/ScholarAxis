@@ -115,3 +115,15 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+.axis-stage{height:clamp(340px,48vw,620px);display:grid;place-items:center;perspective:1100px;background:radial-gradient(ellipse at 50% 70%,#e4d7c5 0%,transparent 65%);overflow:hidden}
+.axis-scene{width: min(70%,360px);aspect-ratio:360/230;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,54deg)) rotateZ(var(--rz,-32deg));transition:transform .35s ease; margin-top:100px}
+.axis-cover,.axis-book,.axis-sheet{position:absolute;inset:0;transform-style:preserve-3d}
+.axis-cover{inset:-5px;background:#a76e52;border-radius:4px;box-shadow:0 0 12px #e9a47c,0 25px 45px #66503d66;transform:translateZ(-9px)}
+.axis-book{display:flex;background:#d8cfc0;box-shadow:0 5px 0 #bdb2a0,0 9px 0 #e1d8c8}
+.axis-leaf{width:50%;background:linear-gradient(90deg,#f9f6ee,#e2d9c9);border:1px solid #d2c8b8;transform-origin:right center;transform:rotateY(-8deg)}
+.axis-leaf-1{transform-origin:left center;transform:rotateY(8deg);background:linear-gradient(90deg,#ddd3c2,#fbf8f0)}
+.axis-sheet{background:rgba(250,246,235,.84);border:1px solid #d9cdbb;box-shadow:0 7px 15px #72523b25;transform:translateZ(calc(var(--level)*35px));animation:axis-float 5s ease-in-out infinite alternate;animation-delay:calc(var(--level)*-.4s)}
+.axis-circuit{filter:drop-shadow(0 0 4px #ff9b68)}
+@keyframes axis-float{to{transform:translateZ(calc(var(--level)*35px + 8px))}}
+@media(prefers-reduced-motion:reduce){.axis-sheet{animation:none}.axis-scene{transition:none}}

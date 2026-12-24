@@ -74,163 +74,25 @@ const HERO_SHEETS = [
   { left: '62%', top: '3%', w: 108, r: -12, depth: 'far', lines: 4, label: 'Notes' },
 ]
 
-const Hero: React.FC = () => (
-  <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-24 pb-16">
-    {/* warm light + atmosphere */}
-    <div className="pointer-events-none absolute inset-0" aria-hidden>
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,#FFFFFF_0%,#F5F3EE_45%,#EDEAE3_100%)]" />
-      <div className="absolute left-1/2 top-1/3 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-academic/10 blur-[130px]" />
-      <div className="absolute bottom-0 left-1/4 h-[380px] w-[380px] rounded-full bg-gold/15 blur-[120px]" />
-      <div className="absolute right-[12%] top-[18%] h-[320px] w-[320px] rounded-full bg-lavender/25 blur-[110px]" />
-      {/* fine grain */}
-      <div className="absolute inset-0 opacity-[0.35] bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%222%22/></filter><rect width=%22140%22 height=%22140%22 filter=%22url(%23n%22) opacity=%220.35%22/></svg>')]" />
-    </div>
-
-    {/* floating archive */}
-    <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
-      {HERO_SHEETS.map((s, i) => (
-        <div key={i} data-depth={s.depth} className="absolute" style={{ left: s.left, top: s.top, width: s.w }}>
-          <div
-            className="animate-paper-drift"
-            style={{ ['--r']: `${s.r}deg`, animationDelay: `${i * 0.9}s`, animationDuration: `${8 + (i % 4)}s` } as React.CSSProperties}
-          >
-            <Sheet
-              style={{ ['--r']: `${s.r}deg`, position: 'relative', width: '100%' } as React.CSSProperties}
-              lines={s.lines}
-              label={s.label}
-              opacity={s.depth === 'far' ? 0.5 : 0.82}
-              blur={s.depth === 'far' ? 1.4 : 0}
-            />
-          </div>
-        </div>
-      ))}
-    </div>
-
-    {/* central floating document */}
-    <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[420px] w-[300px] -translate-x-1/2 -translate-y-[46%] lg:block" aria-hidden>
-      <div data-hero-doc className="relative h-full w-full rotate-[-2deg]">
-        <div className="absolute inset-0 rounded-lg border border-ivory-400 bg-white/85 shadow-lift2 backdrop-blur-[2px]">
-          <div className="p-6">
-            <p className="font-mono text-[8px] uppercase tracking-[0.24em] text-academic">MIT Manipal · Semester 4</p>
-            <p className="mt-1 font-display text-[15px] text-graphite">Computer Networks — Endterm</p>
-            <div className="mt-4 space-y-2.5">
-              {['1. Explain the TCP three-way handshake and congestion control. [8]',
-                 '2. a) Subnet the address block 192.168.10.0/24 for 4 networks. [6]',
-                 '3. Compare distance vector with link state routing. [8]',
-                 '4. Write short notes on VLANs and CSMA/CD. [6]',
-                 '5. Derive the throughput expression for a sliding window protocol. [10]'].map((t, i) => (
-                <p key={i} className="border-b border-ivory-200 pb-2 text-[9.5px] leading-snug text-graphite-600">{t}</p>
-              ))}
-            </div>
-            <div className="mt-4 flex items-center justify-between">
-              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-gold-600">Parsed · 5 questions</span>
-              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-graphite-400">Page 1 / 4</span>
-            </div>
-          </div>
-        </div>
+const Hero: React.FC = () => {
+  const scene = useRef<HTMLDivElement>(null)
+  return <section className="relative overflow-hidden bg-[#f5f3ee] px-6 pb-20 pt-32 lg:pt-40">
+    <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2">
+      <div className="relative z-10">
+        <p className="eyebrow text-academic">ScholarAxis · Academic intelligence</p>
+        <h1 className="mt-6 text-[clamp(3rem,6vw,6rem)] leading-none">Every question<br/><em className="text-navy">tells a story.</em></h1>
+        <p className="mt-7 max-w-lg text-lg leading-relaxed text-graphite-600">Transform examination papers into structured, searchable academic knowledge.</p>
+        <div className="mt-8 flex flex-wrap gap-3"><Link to="/semesters" className="btn-primary">Explore ScholarAxis <ArrowRight className="h-4 w-4"/></Link><Link to="/upload" className="btn-ghost">Analyze your papers</Link></div>
       </div>
-    </div>
-
-    {/* copy */}
-    <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl">
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="eyebrow text-academic"
-        >
-          ScholarAxis · MIT Manipal Academic Intelligence
-        </motion.p>
-
-        <h1 className="mt-6 text-[clamp(2.9rem,8vw,6.4rem)] leading-[0.98] tracking-tight text-graphite">
-          <span className="reveal-mask">
-            <motion.span
-              className="block"
-              initial={{ y: '110%' }}
-              animate={{ y: 0 }}
-              transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            >
-              Every question
-            </motion.span>
-          </span>
-          <span className="reveal-mask">
-            <motion.span
-              className="block italic text-navy"
-              initial={{ y: '110%' }}
-              animate={{ y: 0 }}
-              transition={{ duration: 1, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            >
-              tells a story.
-            </motion.span>
-          </span>
-        </h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.45 }}
-          className="mt-7 max-w-xl text-lg leading-relaxed text-graphite-600 md:text-xl"
-        >
-          Transform four years of examinations into academic intelligence. Upload previous-year
-          papers and watch unstructured documents become structured, searchable, analysable
-          knowledge.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="mt-9 flex flex-col gap-3 sm:flex-row"
-        >
-          <Link to="/semesters" className="btn-primary !px-7 !py-4">
-            Explore ScholarAxis <ArrowRight className="h-4 w-4" />
-          </Link>
-          <Link to="/upload" className="btn-ghost !px-7 !py-4">
-            <FileText className="h-4 w-4" /> Analyze Your Papers
-          </Link>
-        </motion.div>
-
-        {/* subtle eight-semester journey */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.9 }}
-          className="mt-12"
-        >
-          <p className="eyebrow mb-3 text-graphite-400">The four-year journey</p>
-          <div className="flex flex-wrap gap-1.5">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => (
-              <motion.span
-                key={n}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1 + i * 0.07, duration: 0.5 }}
-                className="rounded-md border border-ivory-300 bg-white/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-graphite-600 backdrop-blur-sm"
-              >
-                Sem {n}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </div>
-
-    {/* scroll cue */}
-    <div className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2" aria-hidden>
-      <div className="flex flex-col items-center gap-2">
-        <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-graphite-400">Scroll</span>
-        <span className="relative block h-10 w-px bg-ivory-400">
-          <motion.span
-            className="absolute left-0 top-0 block h-3 w-px bg-navy"
-            animate={{ y: [0, 28, 0] }}
-            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </span>
+      <div className="axis-stage" aria-hidden="true" onPointerMove={e=>{if(prefersReduced())return;const r=e.currentTarget.getBoundingClientRect();scene.current?.style.setProperty('--rx', (54+(e.clientY-r.top-r.height/2)/r.height*12)+'deg');scene.current?.style.setProperty('--rz',(-32+(e.clientX-r.left-r.width/2)/r.width*14)+'deg')}} onPointerLeave={()=>{scene.current?.style.removeProperty('--rx');scene.current?.style.removeProperty('--rz')}}>
+        <div className="axis-scene" ref={scene}>
+          <div className="axis-cover"/><div className="axis-book">{[0,1].map(side=><div key={side} className={'axis-leaf axis-leaf-'+side}><svg viewBox="0 0 180 230" width="100%" height="100%">{Array.from({length:15},(_,i)=><path key={i} d={'M18 '+(20+i*12)+'h'+(i%3===0?110:144)} stroke="#aaa394" strokeWidth=".8"/>)}<rect x="35" y="65" width="100" height="68" fill="#eee9df" stroke="#a9a294"/><path d="M45 120L65 90L85 105L120 78" fill="none" stroke="#9b8877"/></svg></div>)}</div>
+          {Array.from({length:6},(_,i)=><div key={i} className="axis-sheet" style={{'--level':i+1} as React.CSSProperties}><svg viewBox="0 0 360 230" width="100%" height="100%"><g stroke="#9d968a" opacity=".5" fill="none">{[0,1,2,3].map(n=><rect key={n} x={25+n*78} y={35+(n%2)*70} width="65" height="55"/>)}{Array.from({length:9},(_,n)=><path key={n} d={'M25 '+(150+n*5)+'h310'}/>)}</g><g stroke="#ffd4ad" strokeWidth="2" fill="none" className="axis-circuit">{[0,1,2,3].map(n=><path key={n} d={'M'+(35+n*12)+' 30V'+(65+n*12)+'H'+(170+n*12)+'V'+(125+n*12)+'H325'}/>)}</g><g fill="#fff1d7">{[0,1,2,3].map(n=><circle key={n} cx={35+n*12} cy="30" r="3"/>)}</g></svg></div>)}
+        </div>
       </div>
     </div>
   </section>
-)
+}
 
 // ── Scene 2 — Eight semesters ────────────────────────────────────────────────
 
