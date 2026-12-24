@@ -75,20 +75,159 @@ const HERO_SHEETS = [
 ]
 
 const Hero: React.FC = () => (
-  <section className="relative overflow-hidden bg-[#101828] px-6 pb-24 pt-36 text-white lg:pt-44">
-    <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
-      <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}}>
-        <p className="font-mono text-xs uppercase tracking-[.24em] text-indigo-300">ScholarAxis / Academic intelligence</p>
-        <h1 className="mt-6 text-6xl leading-none text-white md:text-7xl">Study with evidence.<br/><em className="text-indigo-300">Not guesswork.</em></h1>
-        <p className="mt-7 max-w-lg text-lg leading-relaxed text-slate-300">Turn past examination papers into a searchable academic workspace. Explore recurring topics, understand syllabus coverage and build a focused study plan.</p>
-        <div className="mt-9 flex flex-wrap gap-3"><Link to="/dashboard" className="rounded-xl bg-indigo-400 px-6 py-4 font-semibold text-slate-950">Open workspace <ArrowRight className="ml-2 inline h-4 w-4"/></Link><Link to="/upload" className="rounded-xl border border-slate-500 px-6 py-4 text-white">Analyze papers</Link></div>
-        <p className="mt-8 text-xs text-slate-400">Local processing · No account required · Explainable analytics</p>
-      </motion.div>
-      <motion.div initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} className="rounded-3xl border border-slate-700 bg-[#182235] p-6 shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-700 pb-5"><div><p className="text-xs uppercase tracking-widest text-indigo-300">Workspace preview</p><p className="mt-2 text-xl">Topic intelligence</p></div><span className="rounded-full bg-slate-700 px-3 py-1 text-xs">Illustrative</span></div>
-        <div className="mt-6 grid grid-cols-2 gap-3">{[['Papers','12'],['Topics','48']].map(([label,value])=><div key={label} className="rounded-xl bg-slate-800 p-4"><p className="text-xs text-slate-400">{label}</p><p className="mt-2 text-3xl">{value}</p></div>)}</div>
-        <div className="mt-7 space-y-5">{[['Network protocols',86],['Database design',68],['Algorithms',52]].map(([label,value])=><div key={label}><div className="mb-2 flex justify-between text-sm"><span>{label}</span><span className="text-indigo-300">{value}%</span></div><div className="h-2 rounded-full bg-slate-700"><div className="h-2 rounded-full bg-indigo-400" style={{width:value+'%'}}/></div></div>)}</div>
-      </motion.div>
+  <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-24 pb-16">
+    {/* warm light + atmosphere */}
+    <div className="pointer-events-none absolute inset-0" aria-hidden>
+      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-10%,#FFFFFF_0%,#F5F3EE_45%,#EDEAE3_100%)]" />
+      <div className="absolute left-1/2 top-1/3 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-academic/10 blur-[130px]" />
+      <div className="absolute bottom-0 left-1/4 h-[380px] w-[380px] rounded-full bg-gold/15 blur-[120px]" />
+      <div className="absolute right-[12%] top-[18%] h-[320px] w-[320px] rounded-full bg-lavender/25 blur-[110px]" />
+      {/* fine grain */}
+      <div className="absolute inset-0 opacity-[0.35] bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%222%22/></filter><rect width=%22140%22 height=%22140%22 filter=%22url(%23n%22) opacity=%220.35%22/></svg>')]" />
+    </div>
+
+    {/* floating archive */}
+    <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
+      {HERO_SHEETS.map((s, i) => (
+        <div key={i} data-depth={s.depth} className="absolute" style={{ left: s.left, top: s.top, width: s.w }}>
+          <div
+            className="animate-paper-drift"
+            style={{ ['--r']: `${s.r}deg`, animationDelay: `${i * 0.9}s`, animationDuration: `${8 + (i % 4)}s` } as React.CSSProperties}
+          >
+            <Sheet
+              style={{ ['--r']: `${s.r}deg`, position: 'relative', width: '100%' } as React.CSSProperties}
+              lines={s.lines}
+              label={s.label}
+              opacity={s.depth === 'far' ? 0.5 : 0.82}
+              blur={s.depth === 'far' ? 1.4 : 0}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {/* central floating document */}
+    <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[420px] w-[300px] -translate-x-1/2 -translate-y-[46%] lg:block" aria-hidden>
+      <div data-hero-doc className="relative h-full w-full rotate-[-2deg]">
+        <div className="absolute inset-0 rounded-lg border border-ivory-400 bg-white/85 shadow-lift2 backdrop-blur-[2px]">
+          <div className="p-6">
+            <p className="font-mono text-[8px] uppercase tracking-[0.24em] text-academic">MIT Manipal · Semester 4</p>
+            <p className="mt-1 font-display text-[15px] text-graphite">Computer Networks — Endterm</p>
+            <div className="mt-4 space-y-2.5">
+              {['1. Explain the TCP three-way handshake and congestion control. [8]',
+                 '2. a) Subnet the address block 192.168.10.0/24 for 4 networks. [6]',
+                 '3. Compare distance vector with link state routing. [8]',
+                 '4. Write short notes on VLANs and CSMA/CD. [6]',
+                 '5. Derive the throughput expression for a sliding window protocol. [10]'].map((t, i) => (
+                <p key={i} className="border-b border-ivory-200 pb-2 text-[9.5px] leading-snug text-graphite-600">{t}</p>
+              ))}
+            </div>
+            <div className="mt-4 flex items-center justify-between">
+              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-gold-600">Parsed · 5 questions</span>
+              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-graphite-400">Page 1 / 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* copy */}
+    <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="eyebrow text-academic"
+        >
+          ScholarAxis · MIT Manipal Academic Intelligence
+        </motion.p>
+
+        <h1 className="mt-6 text-[clamp(2.9rem,8vw,6.4rem)] leading-[0.98] tracking-tight text-graphite">
+          <span className="reveal-mask">
+            <motion.span
+              className="block"
+              initial={{ y: '110%' }}
+              animate={{ y: 0 }}
+              transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Every question
+            </motion.span>
+          </span>
+          <span className="reveal-mask">
+            <motion.span
+              className="block italic text-navy"
+              initial={{ y: '110%' }}
+              animate={{ y: 0 }}
+              transition={{ duration: 1, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              tells a story.
+            </motion.span>
+          </span>
+        </h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.45 }}
+          className="mt-7 max-w-xl text-lg leading-relaxed text-graphite-600 md:text-xl"
+        >
+          Transform four years of examinations into academic intelligence. Upload previous-year
+          papers and watch unstructured documents become structured, searchable, analysable
+          knowledge.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="mt-9 flex flex-col gap-3 sm:flex-row"
+        >
+          <Link to="/semesters" className="btn-primary !px-7 !py-4">
+            Explore ScholarAxis <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link to="/upload" className="btn-ghost !px-7 !py-4">
+            <FileText className="h-4 w-4" /> Analyze Your Papers
+          </Link>
+        </motion.div>
+
+        {/* subtle eight-semester journey */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.9 }}
+          className="mt-12"
+        >
+          <p className="eyebrow mb-3 text-graphite-400">The four-year journey</p>
+          <div className="flex flex-wrap gap-1.5">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => (
+              <motion.span
+                key={n}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1 + i * 0.07, duration: 0.5 }}
+                className="rounded-md border border-ivory-300 bg-white/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-graphite-600 backdrop-blur-sm"
+              >
+                Sem {n}
+              </motion.span>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+    </div>
+
+    {/* scroll cue */}
+    <div className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2" aria-hidden>
+      <div className="flex flex-col items-center gap-2">
+        <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-graphite-400">Scroll</span>
+        <span className="relative block h-10 w-px bg-ivory-400">
+          <motion.span
+            className="absolute left-0 top-0 block h-3 w-px bg-navy"
+            animate={{ y: [0, 28, 0] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </span>
+      </div>
     </div>
   </section>
 )

@@ -24,9 +24,9 @@ export default {
           200: '#E0E1E3',
         },
         navy: {
-          DEFAULT: '#252b59',
+          DEFAULT: '#172554',
           900: '#111B3F',
-          800: '#252b59',
+          800: '#172554',
           700: '#1E3169',
           600: '#273F85',
           500: '#34509E',
@@ -46,7 +46,7 @@ export default {
           100: '#EFEEFB',
         },
         gold: {
-          DEFAULT: '#818cf8',
+          DEFAULT: '#C6A76B',
           600: '#B08F4F',
           400: '#D6BC89',
           200: '#EDE0C7',

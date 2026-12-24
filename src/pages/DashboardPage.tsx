@@ -97,13 +97,6 @@ export const DashboardPage: React.FC = () => {
         demo={overview.demoPapers > 0}
       />
 
-      <section className="mb-6 rounded-2xl bg-[#101828] p-6 text-white sm:p-8">
-        <p className="font-mono text-xs uppercase tracking-widest text-indigo-300">ScholarAxis / Workspace</p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
-          <div><h2 className="text-4xl text-white">Your academic overview</h2><p className="mt-2 text-sm text-slate-300">Explore the evidence behind your study priorities.</p></div>
-          <div className="flex flex-wrap gap-2"><Link to="/planner" className="rounded-lg border border-slate-500 px-4 py-2 text-sm">Study planner</Link><Link to="/upload" className="rounded-lg bg-indigo-300 px-4 py-2 text-sm font-semibold text-slate-950">Add papers</Link></div>
-        </div>
-      </section>
       <FilterBar />
 
       {/* ── Headline statistics ─────────────────────────────────────────── */}
@@ -164,8 +157,8 @@ export const DashboardPage: React.FC = () => {
                 <XAxis dataKey="name" stroke="#9A9B9F" tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} />
                 <YAxis stroke="#9A9B9F" tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} allowDecimals={false} />
                 <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2DED4', fontSize: 12 }} cursor={{ fill: 'rgba(23,37,84,0.05)' }} />
-                <Bar dataKey="questions" fill="#3730a3" radius={[5, 5, 0, 0]}
-                  onClick={(_, i) => setDrill({ semester: semesterRows[i]?.semester })} className="cursor-pointer" />
+                <Bar dataKey="questions" fill="#172554" radius={[5, 5, 0, 0]}
+                  onClick={(_, i) => setDrill({ semester: i + 1 })} className="cursor-pointer" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -178,10 +171,10 @@ export const DashboardPage: React.FC = () => {
                 <CartesianGrid stroke="#E2DED4" vertical={false} />
                 <XAxis dataKey="year" stroke="#9A9B9F" tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} />
                 <YAxis yAxisId="l" stroke="#9A9B9F" tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} allowDecimals={false} />
-                <YAxis yAxisId="r" orientation="right" stroke="#818cf8" tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} />
+                <YAxis yAxisId="r" orientation="right" stroke="#C6A76B" tick={{ fontSize: 11, fontFamily: 'IBM Plex Mono' }} axisLine={false} tickLine={false} />
                 <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2DED4', fontSize: 12 }} />
                 <Bar yAxisId="l" dataKey="questions" fill="#5478A8" radius={[5, 5, 0, 0]} />
-                <Line yAxisId="r" type="monotone" dataKey="marks" stroke="#818cf8" strokeWidth={2} dot={{ r: 3, fill: '#818cf8' }} />
+                <Line yAxisId="r" type="monotone" dataKey="marks" stroke="#C6A76B" strokeWidth={2} dot={{ r: 3, fill: '#C6A76B' }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -192,7 +185,7 @@ export const DashboardPage: React.FC = () => {
             {topTopics.map((t, i) => (
               <li key={`${t.subjectId}-${t.topic}`}>
                 <button
-                  onClick={() => setQuestionScope({ title: t.topic, questions: questions.filter((q) => q.topic === t.topic && q.subjectId === t.subjectId) })}
+                  onClick={() => setQuestionScope({ title: t.topic, questions: store.questions.filter((q) => q.topic === t.topic && q.subjectId === t.subjectId) })}
                   className="group w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 rounded"
                 >
                   <div className="flex items-baseline justify-between gap-3">
@@ -200,7 +193,7 @@ export const DashboardPage: React.FC = () => {
                     <span className="font-mono text-[11px] text-navy">{t.totalQuestions}q · {t.totalMarks}m</span>
                   </div>
                   <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ivory-200">
-                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.min(100, t.frequencyPercentage)}%`, background: i === 0 ? '#818cf8' : i < 4 ? '#3730a3' : '#5478A8' }} />
+                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${Math.min(100, t.frequencyPercentage)}%`, background: i === 0 ? '#C6A76B' : i < 4 ? '#172554' : '#5478A8' }} />
                   </div>
                 </button>
               </li>
@@ -213,7 +206,7 @@ export const DashboardPage: React.FC = () => {
       {/* ── Drill-down explorer ─────────────────────────────────────────── */}
       <SectionTitle
         kicker="Drill-down"
-        title={drill.topic ? drill.topic : drill.chapter ? `${drill.chapter}` : drill.unit ? drill.unit : drillSubject?.name ?? (drill.semester ? `Semester ${drill.semester} overview` : "All semesters")}
+        title={drill.topic ? drill.topic : drill.chapter ? `${drill.chapter}` : drill.unit ? drill.unit : drillSubject?.name ?? `Semester ${drill.semester} overview`}
         description="All semesters → semester → subject → unit → chapter → topic → question → source paper."
         right={
           <div className="flex items-center gap-2">
