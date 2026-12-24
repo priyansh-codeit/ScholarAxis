@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react'
+import { BookScene } from '../components/BookScene'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
@@ -84,7 +85,8 @@ const Hero: React.FC = () => {
         <p className="mt-7 max-w-lg text-lg leading-relaxed text-graphite-600">Transform examination papers into structured, searchable academic knowledge.</p>
         <div className="mt-8 flex flex-wrap gap-3"><Link to="/semesters" className="btn-primary">Explore ScholarAxis <ArrowRight className="h-4 w-4"/></Link><Link to="/upload" className="btn-ghost">Analyze your papers</Link></div>
       </div>
-      <div className="axis-stage" aria-hidden="true" onPointerMove={e=>{if(prefersReduced())return;const r=e.currentTarget.getBoundingClientRect();scene.current?.style.setProperty('--rx', (54+(e.clientY-r.top-r.height/2)/r.height*12)+'deg');scene.current?.style.setProperty('--rz',(-32+(e.clientX-r.left-r.width/2)/r.width*14)+'deg')}} onPointerLeave={()=>{scene.current?.style.removeProperty('--rx');scene.current?.style.removeProperty('--rz')}}>
+      <div className="axis-stage relative" aria-hidden="true" onPointerMove={e=>{if(prefersReduced())return;const r=e.currentTarget.getBoundingClientRect();scene.current?.style.setProperty('--rx', (54+(e.clientY-r.top-r.height/2)/r.height*12)+'deg');scene.current?.style.setProperty('--rz',(-32+(e.clientX-r.left-r.width/2)/r.width*14)+'deg')}} onPointerLeave={()=>{scene.current?.style.removeProperty('--rx');scene.current?.style.removeProperty('--rz')}}>
+        <BookScene />
         <div className="axis-scene" ref={scene}>
           <div className="axis-cover"/><div className="axis-book">{[0,1].map(side=><div key={side} className={'axis-leaf axis-leaf-'+side}><svg viewBox="0 0 180 230" width="100%" height="100%">{Array.from({length:15},(_,i)=><path key={i} d={'M18 '+(20+i*12)+'h'+(i%3===0?110:144)} stroke="#aaa394" strokeWidth=".8"/>)}<rect x="35" y="65" width="100" height="68" fill="#eee9df" stroke="#a9a294"/><path d="M45 120L65 90L85 105L120 78" fill="none" stroke="#9b8877"/></svg></div>)}</div>
           {Array.from({length:6},(_,i)=><div key={i} className="axis-sheet" style={{'--level':i+1} as React.CSSProperties}><svg viewBox="0 0 360 230" width="100%" height="100%"><g stroke="#9d968a" opacity=".5" fill="none">{[0,1,2,3].map(n=><rect key={n} x={25+n*78} y={35+(n%2)*70} width="65" height="55"/>)}{Array.from({length:9},(_,n)=><path key={n} d={'M25 '+(150+n*5)+'h310'}/>)}</g><g stroke="#ffd4ad" strokeWidth="2" fill="none" className="axis-circuit">{[0,1,2,3].map(n=><path key={n} d={'M'+(35+n*12)+' 30V'+(65+n*12)+'H'+(170+n*12)+'V'+(125+n*12)+'H325'}/>)}</g><g fill="#fff1d7">{[0,1,2,3].map(n=><circle key={n} cx={35+n*12} cy="30" r="3"/>)}</g></svg></div>)}
