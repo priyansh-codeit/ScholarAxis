@@ -16,8 +16,19 @@ Academic exam intelligence and study planning workspace maintained by Priyansh Y
 ```sh
 npm ci
 npm run dev
-npm run build
 ```
+
+Open the local URL printed by Vite. Stop the development server with Ctrl+C when finished.
+
+## Verify a production build
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+The lint script checks TypeScript types. Preview serves the compiled build locally; use the URL printed by Vite to verify navigation and core workflows before deployment.
 
 ## Deployment
 Vite application: build with `npm run build`, output `dist`. Verify build and browser functionality before production deployment.
